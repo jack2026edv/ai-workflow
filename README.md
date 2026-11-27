@@ -25,11 +25,30 @@ ai-workflow/
 ├─ scripts/
 │  ├─ kb_write.py       知识库写入（绕开 cmd 参数截断）
 │  ├─ build_index.py    从笔记生成可搜索的 HTML 索引
-│  └─ shrink_img.py     批量压图（长边 1024，附 token 估算）
+│  ├─ shrink_img.py     批量压图（长边 1024，附 token 估算）
+│  └─ stl2png.py        STL → PNG 渲染（numpy + PIL，不需要 OpenGL）
 ├─ docs/
 │  └─ worked-around.md  踩坑记录（本文末尾也有摘要）
 └─ README.md
 ```
+
+---
+
+## 附带的：STL → PNG 渲染
+
+3D 建模软件（OpenSCAD）的无头模式导不出图片，因为它要 OpenGL。所以写了个能跑的替代：
+
+```bash
+python scripts/stl2png.py model.stl preview.png
+```
+
+原理就三步，没有黑魔法：
+
+1. **投影**：三角形顶点乘旋转矩阵，正交投影到二维
+2. **排序**：按相机深度从远到近画（画家算法）
+3. **填色**：面法线点乘光照方向得明暗，`ImageDraw.polygon` 填
+
+40 行 `numpy + PIL`，没有第三方 3D 库，**也不需要显卡**。
 
 ---
 
