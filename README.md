@@ -28,9 +28,27 @@ ai-workflow/
 │  ├─ shrink_img.py     批量压图（长边 1024，附 token 估算）
 │  └─ stl2png.py        STL → PNG 渲染（numpy + PIL，不需要 OpenGL）
 ├─ docs/
-│  └─ worked-around.md  踩坑记录（本文末尾也有摘要）
+│  ├─ worked-around.md        踩坑记录（本文末尾也有摘要）
+│  ├─ forma-vs-openscad.md    同一个齿轮，两种写法：25 行 vs 9 行
+│  └─ gears-forma.png         Forma 渲染的双齿轮
 └─ README.md
 ```
+
+---
+
+## 附带的：同一个齿轮的两种写法
+
+OpenSCAD 写 25 行做一个齿轮；[Forma](https://github.com/wrong-nebula/forma) 用 9 行做两个，还带倒角和材质：
+
+```
+g1 = gear(18, m=3, h=6, bore=4) | bevel(vertical, 0.35) | mat("steel", ...)
+```
+
+差别不在行数，在**语义选择器**：`vertical` 自己找出所有竖边去倒角，不用算索引。
+
+![双齿轮](docs/gears-forma.png)
+
+全文和对比表：[docs/forma-vs-openscad.md](docs/forma-vs-openscad.md)
 
 ---
 
