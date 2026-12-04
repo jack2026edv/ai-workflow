@@ -1,0 +1,13 @@
+units("mm")
+
+g1 = gear(18, m=3, h=6, bore=4)
+  | bevel(vertical, 0.35)
+  | mat("steel", color=(0.62,0.66,0.72), metallic=0.85, roughness=0.30)
+
+g2 = gear(12, m=3, h=6, bore=4)
+  | bevel(vertical, 0.35)
+  | rot(0,0,15)
+  | move(45,0,0)
+  | mat("brass", color=(0.85,0.68,0.35), metallic=0.90, roughness=0.22)
+
+section(g1, 3)
